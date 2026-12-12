@@ -9,7 +9,8 @@
         "VRC.SDKBase",
         "UnityEngine.UI",
         "UnityEditor.UI",
-        "VRC.SDKBase.Editor"
+        "VRC.SDKBase.Editor",
+        "Azelrack.CommonTools"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

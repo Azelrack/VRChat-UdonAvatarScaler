@@ -1,4 +1,5 @@
 ﻿using System;
+using Azelrack.CommonTools;
 using UdonSharp;
 using UnityEngine;
 using UnityEngine.UI;
@@ -26,9 +27,9 @@ namespace Azelrack.AvatarScaler
     /// </summary>
     /// <remarks>
     /// To use this script, remove from your world object the AvatarScalingSettings and VRCWorldSettings Udon Graph objects, as this one aims to replace them.
-    /// See the <see cref="_extraLogging"/> in local game test mode with "Right Shift + ~ + 3" or "Right Maj + ² + 3 on Azerty).
+    /// See the <see cref="_debugLogs"/> in local game test mode with "Right Shift + ~ + 3" or "Right Maj + ² + 3 on Azerty).
     /// </remarks>
-    public class AvatarScalerScript : UdonSharpBehaviour
+    public class AvatarScalerScript : SizeUdonSharpBehaviour
     {
         #region Constants
 
@@ -170,10 +171,6 @@ namespace Azelrack.AvatarScaler
         private bool _jumpStaysLinear = true;
 
         [SerializeField]
-        [Tooltip("Size we will consider as the default.base for all scaling features and calculations.")]
-        private float _referenceSize = 1.7f;
-
-        [SerializeField]
         [Tooltip("Maximum allowed height. Even if VRChat scale menu only goes to 5, SDK limits to 100 in editor, but ingame it can go up to 10 000.")]
         [Range(0.1f, 10000f)]
         private float _maxHeight = 1000f; // Players using scalers can bypass this limit, but Udon won't let us.
@@ -192,10 +189,6 @@ namespace Azelrack.AvatarScaler
         [SerializeField]
         [Tooltip("Use VRChat persistence to save last user size, and restore it when they log in.")]
         private bool _usePersistenceForSize = false;
-
-        [SerializeField]
-        [Tooltip("Log every action this script takes on size.")]
-        private bool _extraLogging = false;
 
         #endregion
 
@@ -386,11 +379,6 @@ namespace Azelrack.AvatarScaler
         public float GetSizeRatio(VRCPlayerApi player) => GetSizeRatio(player.GetAvatarEyeHeightAsMeters());
 
         /// <summary>
-        /// currentSize divided by <see cref="_referenceSize"/>.
-        /// </summary>
-        public float GetSizeRatio(float currentSize) => currentSize / _referenceSize;
-
-        /// <summary>
         /// Will create the scaling coeficient matching the <see cref="ScalingMode"/> in use.
         /// </summary>
         /// <param name="ratio">Current size divided by <see cref="_referenceSize"/></param>.
@@ -421,7 +409,7 @@ namespace Azelrack.AvatarScaler
             float ratio = GetSizeRatio(currentSize);
             _scaleCoef = GetScaleCoef(ratio);
 
-            if (_extraLogging)
+            if (_debugLogs)
                 TryWriteExtraLog(player, $"Size coef is: {_scaleCoef}");
 
             if (player.isLocal)
@@ -468,7 +456,7 @@ namespace Azelrack.AvatarScaler
             playerToEdit.SetVoiceVolumetricRadius(audioVolumetricRadius);
             playerToEdit.SetAvatarAudioVolumetricRadius(audioVolumetricRadius);
 
-            if (_extraLogging)
+            if (_debugLogs)
             {
                 TryWriteExtraLog(playerToEdit,
                     $"Applied audio scaling.\n" +
@@ -511,15 +499,20 @@ namespace Azelrack.AvatarScaler
 
         #region Toggle Methods
 
-        public bool _ToggleScalingGestureOn() => SetLocalPlayerScalingGesture(true);
+        /// <summary>
+        /// Directly called by external UI to toggle the size gesture on.
+        /// </summary>
+        public void _ToggleScalingGestureOn() => SetLocalPlayerScalingGesture(true);
 
-        public bool _ToggleScalingGestureOff() => SetLocalPlayerScalingGesture(false);
+        /// <summary>
+        /// Directly called by external UI to toggle the size gesture off.
+        /// </summary>
+        public void _ToggleScalingGestureOff() => SetLocalPlayerScalingGesture(false);
 
-        public bool SetLocalPlayerScalingGesture(bool toggle)
-        {
-            _allowSizeGestureAndKeys = toggle;
-            return toggle;
-        }
+        /// <summary>
+        /// Chose to toggle the size gesture on/off.
+        /// </summary>
+        public void SetLocalPlayerScalingGesture(bool toggle) => _allowSizeGestureAndKeys = toggle;
 
         #endregion
 
@@ -527,7 +520,7 @@ namespace Azelrack.AvatarScaler
 
         private void TryWriteExtraLog(VRCPlayerApi player, string message)
         {
-            if (_extraLogging)
+            if (_debugLogs)
                 Debug.Log($"[{nameof(AvatarScalerScript)}] Player #{player.playerId} '{player.displayName}': {message}");
         }
 

@@ -325,6 +325,8 @@ MonoBehaviour:
     PrefabModifications: []
     SerializationNodes: []
   _udonSharpBackingUdonBehaviour: {fileID: 5519298071216225711}
+  _debugLogs: 0
+  _referenceSize: 1.7
   _baseStrafeSpeed: 2
   _baseJumpImpulse: 2
   _baseWalkSpeed: 3
@@ -375,15 +377,13 @@ MonoBehaviour:
   _keyboardGrowKey: 108
   _playerScalingSpeedKeyboard: 0.025
   _playerScalingSpeedVR: 0.025
-  _enforceLimits: 1
+  _enforceLimits: 0
   _allowSizeMenu: 1
   _allowSizeGestureAndKeys: 1
   _jumpStaysLinear: 1
-  _referenceSize: 1.7
   _maxHeight: 1000
   _minHeight: 0.1
-  _usePersistenceForSize: 1
-  _extraLogging: 0
+  _usePersistenceForSize: 0
 --- !u!114 &5519298071216225711
 MonoBehaviour:
   m_ObjectHideFlags: 0
