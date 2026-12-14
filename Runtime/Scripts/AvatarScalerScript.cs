@@ -270,7 +270,7 @@ namespace Azelrack.AvatarScaler
                 // Player has to move their hand 5cm before gesture counts.
                 if (_currentHandDistanceDiff > 0.05f)
                 {
-                    var increaseSpeed = _playerScalingSpeedVR * sizeRatio;
+                    var increaseSpeed = _playerScalingSpeedVR * Time.deltaTime * sizeRatio;
                     AddToSize(playerApi, _initialHandDistance > currentHandDistance ? -increaseSpeed : increaseSpeed);
                 }
             }

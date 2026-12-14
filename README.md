@@ -41,7 +41,7 @@ When growing or shrinking, we often expects that our avatars gets affected by th
 
 The scaling modes allows you to ajust how scale will affect the avatars, avoiding small players to be too slow, and big players to move too fast.
 
-To make calculation simple, we consider the base avatar size is 1.8m, this means any smaller or bigger avatar will be affected by scaling.
+To keep calculation simple, we consider players have a Reference Size, a size for which everything in the world has been scaled for. This means any smaller or bigger avatar will be affected by scaling.
 
 ## Non linear scaling (recommended)
 <img src=".readme/NonLinear.png" width="300"/>
