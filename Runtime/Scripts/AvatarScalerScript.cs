@@ -368,7 +368,7 @@ namespace Azelrack.AvatarScaler
             if (_enforceLimits)
             {
                 float clampedHeight = Mathf.Clamp(currentHeight, _minHeight, _maxHeight);
-                bool outOfBounds = Mathf.Abs(clampedHeight - currentHeight) > float.Epsilon;
+                bool outOfBounds = Mathf.Abs(clampedHeight - currentHeight) > 0.0001f;
 
                 // If we detect a mismatch in height bigger than float value margin error, enforce height.
                 if (outOfBounds)
