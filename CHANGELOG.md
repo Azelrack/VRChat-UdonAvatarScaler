@@ -5,6 +5,7 @@
 ## Change
 - Default config no longer enforces limits or persists Player's size.
 - Using SizeUdonSharpBehavior as base class.
+- Growing speed stays consistent whatever player's framerate is.
 ## Fix
 - Custom curve default config was not trying to scale ratio but height.
 

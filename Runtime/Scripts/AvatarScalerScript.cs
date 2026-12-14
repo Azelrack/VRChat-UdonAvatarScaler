@@ -125,7 +125,7 @@ namespace Azelrack.AvatarScaler
         /// Uses unity <see cref="AnimationCurve"/> to allow world creator to define a custom scaling curve using GUI.
         /// </summary>
         [SerializeField]
-        [Tooltip("Custom is used to influence the ratio, not directly the height!")]
+        [Tooltip("Custom is used to influence the ratio PlayerHeight/ReferenceSize, not directly the height!")]
         private AnimationCurve _customScalingCurve =
             new AnimationCurve(new Keyframe(0, 0.25f), new Keyframe(1f, 1f), new Keyframe(100f, 80f));
 
@@ -144,11 +144,11 @@ namespace Azelrack.AvatarScaler
 
         [SerializeField]
         [Tooltip("Defines the speed at which players will get resized, when using resize keys/controls. Value will be added/removed from size every frame.")]
-        private float _playerScalingSpeedKeyboard = 0.025f;
+        private float _playerScalingSpeedKeyboard = 1.5f;
 
         [SerializeField]
         [Tooltip("Defines the speed at which players will get resized, when using resize keys/controls. Value will be added/removed from size every frame.")]
-        private float _playerScalingSpeedVR = 0.025f;
+        private float _playerScalingSpeedVR = 1.5f;
 
         #endregion
 
@@ -157,7 +157,7 @@ namespace Azelrack.AvatarScaler
         [Header("--- Size limits & rules ---")]
         [SerializeField]
         [Tooltip("Prevents player to get out of 'Min Height' and 'Max Height' bounds.")]
-        private bool _enforceLimits = true;
+        private bool _enforceLimits = false;
 
         [SerializeField]
         [Tooltip("Allows players to use VRChat's size radial menu in Action menu. Please note this menu is limited by VRChat from 0.2m to 5m.")]
@@ -229,9 +229,9 @@ namespace Azelrack.AvatarScaler
 
             // Keyboard size controls (can be kept pressed).
             if (Input.GetKey(_keyboardShrinkKey))
-                AddToSize(Networking.LocalPlayer, -_playerScalingSpeedKeyboard, true);
+                AddToSize(Networking.LocalPlayer, -_playerScalingSpeedKeyboard * Time.deltaTime, true);
             else if (Input.GetKey(_keyboardGrowKey))
-                AddToSize(Networking.LocalPlayer, _playerScalingSpeedKeyboard, true);
+                AddToSize(Networking.LocalPlayer, _playerScalingSpeedKeyboard * Time.deltaTime, true);
             else // VR Controller size controls
                 ProcessVRScalingInput(Networking.LocalPlayer);
         }
