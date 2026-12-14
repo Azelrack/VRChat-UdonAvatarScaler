@@ -38,6 +38,10 @@ namespace Azelrack.AvatarScaler
         /// </summary>
         private const string PLAYER_SIZE_KEY = "PlayerSize";
 
+        private const float CAMERA_NEAR_PLANE_SMALL = 0.001f;
+
+        private const float CAMERA_NEAR_PLANE_BIG = 0.05f;
+
         #endregion
 
         /// <summary>
@@ -186,6 +190,11 @@ namespace Azelrack.AvatarScaler
         #region Extra
 
         [Header("--- Extra ---")]
+
+        [SerializeField]
+        [Tooltip("When players get smaller than 0.4m, their camera near plane will get adjusted to avoid their own body to clip in their camera. " +
+            "Side effect to this option is that small players may see the distant environment disappearing, and may encounter some issues with distant light sources.")]
+        private bool _autoAdjustCameraNearClipPlane = true;
 
         [SerializeField]
         [Tooltip("Use VRChat persistence to save last user size, and restore it when they log in.")]
@@ -342,10 +351,13 @@ namespace Azelrack.AvatarScaler
             }
 
             // Adjust camera near clip plane to avoid clipping issues when very small.
-            if (currentHeight < 0.4f)
-                VRCCameraSettings.ScreenCamera.NearClipPlane = 0.001f;
-            else
-                VRCCameraSettings.ScreenCamera.NearClipPlane = 0.05f;
+            if (_autoAdjustCameraNearClipPlane)
+            {
+                if (currentHeight < 0.4f && VRCCameraSettings.ScreenCamera.NearClipPlane != CAMERA_NEAR_PLANE_SMALL)
+                    VRCCameraSettings.ScreenCamera.NearClipPlane = CAMERA_NEAR_PLANE_SMALL;
+                else if (currentHeight > 0.4f && VRCCameraSettings.ScreenCamera.NearClipPlane != CAMERA_NEAR_PLANE_BIG)
+                    VRCCameraSettings.ScreenCamera.NearClipPlane = CAMERA_NEAR_PLANE_BIG;
+            }
 
             ApplyScaling(player, currentHeight);
 

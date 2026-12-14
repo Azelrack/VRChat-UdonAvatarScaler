@@ -5,6 +5,8 @@ Players can be given access to a gesture to quickly control their size.
 
 You can try most of my systems by visiting [this world](https://vrchat.com/home/world/wrld_9948e85d-6a70-4449-9058-4839076c7f1f).
 
+**I do not vibecode, this project is hand made.**
+
 # Planned updates
 Check my [trello page](https://trello.com/b/ifE3GyiI/vrchat-udon-avatar-scaler) if you're interested in which features are planned for this asset.
 

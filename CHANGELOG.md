@@ -1,4 +1,4 @@
-# Next Release
+# 1.0.6
 ## New
 - Reference Size has a public property in case world creator wants to use it as a reference outside of script.
 - Github actions automated release.
@@ -6,6 +6,7 @@
 - Default config no longer enforces limits or persists Player's size.
 - Using SizeUdonSharpBehavior as base class.
 - Growing speed stays consistent whatever player's framerate is.
+- Auto Adjust Near Clip Plane is now an opt-out option in the extra category.
 ## Fix
 - Custom curve default config was not trying to scale ratio but height.
 

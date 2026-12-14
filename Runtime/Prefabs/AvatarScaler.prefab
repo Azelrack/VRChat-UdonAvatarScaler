@@ -383,6 +383,7 @@ MonoBehaviour:
   _jumpStaysLinear: 1
   _maxHeight: 1000
   _minHeight: 0.1
+  _autoAdjustCameraNearClipPlane: 1
   _usePersistenceForSize: 0
 --- !u!114 &5519298071216225711
 MonoBehaviour:
