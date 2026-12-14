@@ -1,6 +1,7 @@
 # Next Release
 ## New
 - Reference Size has a public property in case world creator wants to use it as a reference outside of script.
+- Github actions automated release.
 ## Change
 - Default config no longer enforces limits or persists Player's size.
 - Using SizeUdonSharpBehavior as base class.
