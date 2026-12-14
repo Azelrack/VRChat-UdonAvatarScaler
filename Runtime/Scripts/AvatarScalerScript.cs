@@ -243,6 +243,10 @@ namespace Azelrack.AvatarScaler
                 AddToSize(Networking.LocalPlayer, _playerScalingSpeedKeyboard * Time.deltaTime, true);
             else // VR Controller size controls
                 ProcessVRScalingInput(Networking.LocalPlayer);
+
+            // Desktop scaling persistence
+            if (Input.GetKeyUp(_keyboardGrowKey) || Input.GetKeyUp(_keyboardShrinkKey))
+                TrySaveSizeToPersistence();
         }
 
         /// <summary>
@@ -274,6 +278,17 @@ namespace Azelrack.AvatarScaler
             {
                 _initialHandDistance = 0f;
                 _currentHandDistanceDiff = 0f;
+                TrySaveSizeToPersistence();
+            }
+        }
+
+        private void TrySaveSizeToPersistence()
+        {
+            // Save the height when player stops scaling to avoid flooding persistence queue.
+            if (_usePersistenceForSize)
+            {
+                PlayerData.SetFloat(PLAYER_SIZE_KEY, Networking.LocalPlayer.GetAvatarEyeHeightAsMeters());
+                TryPublishDebug($"Persisted height: {Networking.LocalPlayer.GetAvatarEyeHeightAsMeters()}");
             }
         }
 
@@ -283,15 +298,31 @@ namespace Azelrack.AvatarScaler
 
         /// <summary>
         /// Restores previous player size, if <see cref="_usePersistence"/> is enabled.
+        /// They are high chances the player avatar is not loaded yet at this moment, and the restore will silently fail.
         /// </summary>
-        public override void OnPlayerRestored(VRCPlayerApi player)
+        public override void OnPlayerRestored(VRCPlayerApi player) => RestorePlayerHeight(player);
+
+        /// <summary>
+        /// Applying the restore on avatar change to avoid the player loading during <see cref="OnPlayerRestored(VRCPlayerApi)"/>.
+        /// It's also nice for them to see their current size being persisted despite the avatar change.
+        /// </summary>
+        public override void OnAvatarChanged(VRCPlayerApi player) => RestorePlayerHeight(player);
+
+        /// <summary>
+        /// Restore the currently saved player size.
+        /// TODO: restore the previous height when changing avatar, even if persistence is disabled.
+        /// </summary>
+        private void RestorePlayerHeight(VRCPlayerApi player)
         {
-            if (!player.isLocal)
+            if (!Utilities.IsValid(player) || !player.isLocal)
                 return;
 
             // Restore Size
             if (_usePersistenceForSize && PlayerData.TryGetFloat(player, PLAYER_SIZE_KEY, out float previousSize) && previousSize > 0)
+            {
                 player.SetAvatarEyeHeightByMeters(previousSize);
+                TryPublishDebug($"Scaler restored player size: {previousSize}");
+            }
             else // Force application of current size to ensure proper scaling on join.
                 player.SetAvatarEyeHeightByMeters(player.GetAvatarEyeHeightAsMeters());
         }
@@ -360,9 +391,6 @@ namespace Azelrack.AvatarScaler
             }
 
             ApplyScaling(player, currentHeight);
-
-            if (_usePersistenceForSize)
-                PlayerData.SetFloat(PLAYER_SIZE_KEY, currentHeight);
         }
 
         public override void InputUse(bool value, UdonInputEventArgs args)

@@ -1,13 +1,15 @@
-# 1.0.6
+# 1.0.6 - Important persistence and growth fixes, new options, minor performance improvements
 ## New
 - Reference Size has a public property in case world creator wants to use it as a reference outside of script.
-- Github actions automated release.
+- Github actions automated release pipeline.
 ## Change
+- **Growing speed stays consistent whatever player's framerate is.**
 - Default config no longer enforces limits or persists Player's size.
-- Using SizeUdonSharpBehavior as base class.
-- Growing speed stays consistent whatever player's framerate is.
+- Persist size only when scaling stops for performance.
 - Auto Adjust Near Clip Plane is now an opt-out option in the extra category.
+- Using SizeUdonSharpBehavior as base class.
 ## Fix
+- **Player persisted size not always applied on join because of racing conditions of Avatar loading after OnPlayerRestored being called.**
 - Custom curve default config was not trying to scale ratio but height.
 
 # 1.0.5 - UI Update and Udon logic improvements
