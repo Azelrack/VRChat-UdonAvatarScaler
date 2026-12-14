@@ -20,7 +20,7 @@ jobs:
       run: |
         zip -r "${{ github.event.repository.name }}-${{ github.ref_name }}.zip" . \
           --exclude ".git/*" \
-          --exclude ".github/*"
+          --exclude ".github/*" \
           --exclude ".gitignore"
       shell: bash
 
