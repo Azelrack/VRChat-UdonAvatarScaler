@@ -1,8 +1,6 @@
 ﻿using System;
 using Azelrack.CommonTools;
-using UdonSharp;
 using UnityEngine;
-using UnityEngine.UI;
 using VRC.SDK3.Persistence;
 using VRC.SDK3.Rendering;
 using VRC.SDKBase;
@@ -119,7 +117,7 @@ namespace Azelrack.AvatarScaler
 
         /// <summary>
         /// Used by <see cref="ScalingMode.NonLinear"/> to reduce the impact of growing.
-        /// Default is 0.8f, reduces speeds a bit when growing, avoiding the player to be too fast (personal preference).
+        /// When inferior to 1, it reduces speeds a bit when growing, avoiding the player to be too fast (personal preference).
         /// </summary>
         [SerializeField]
         [Tooltip("Controls how size impacts growth, reducing the number below 1.0 means gaining less speed and other aspects.")]
@@ -426,17 +424,16 @@ namespace Azelrack.AvatarScaler
         public float GetScaleCoef(float ratio)
         {
             // Using assemblies with U# forces to use int instead of enum in serialized fields.
-            switch (_scalingMode)
+            switch ((ScalingMode)_scalingMode)
             {
-                // NonLinear
-                case 1:
+                case ScalingMode.NonLinear:
                     float power = ratio < 1f ? _nonLinearDownscaleExponent : _nonLinearUpscaleExponent;
                     return Mathf.Pow(ratio, power);
-                // CustomCurve
-                case 2:
+
+                case ScalingMode.CustomCurve:
                     return _customScalingCurve.Evaluate(ratio);
-                // Linear
-                case 0:
+
+                case ScalingMode.Linear:
                 default:
                     return ratio;
             }
