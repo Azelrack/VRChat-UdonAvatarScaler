@@ -125,8 +125,9 @@ namespace Azelrack.AvatarScaler
         /// Uses unity <see cref="AnimationCurve"/> to allow world creator to define a custom scaling curve using GUI.
         /// </summary>
         [SerializeField]
+        [Tooltip("Custom is used to influence the ratio, not directly the height!")]
         private AnimationCurve _customScalingCurve =
-            new AnimationCurve(new Keyframe(0, 0.25f), new Keyframe(1.7f, 1f), new Keyframe(100f, 80f));
+            new AnimationCurve(new Keyframe(0, 0.25f), new Keyframe(1f, 1f), new Keyframe(100f, 80f));
 
         #endregion
 

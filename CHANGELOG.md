@@ -5,6 +5,8 @@
 ## Change
 - Default config no longer enforces limits or persists Player's size.
 - Using SizeUdonSharpBehavior as base class.
+## Fix
+- Custom curve default config was not trying to scale ratio but height.
 
 # 1.0.5 - UI Update and Udon logic improvements
 ## New
