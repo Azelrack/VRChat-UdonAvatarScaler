@@ -145,11 +145,11 @@ namespace Azelrack.AvatarScaler
         private KeyCode _keyboardGrowKey = KeyCode.L;
 
         [SerializeField]
-        [Tooltip("Defines the speed at which players will get resized, when using resize keys/controls. Value will be added/removed from size every frame.")]
+        [Tooltip("Defines the speed at which players will get resized, when using resize keys/controls. Value will be multiplied by size ratio every second.")]
         private float _playerScalingSpeedKeyboard = 1.5f;
 
         [SerializeField]
-        [Tooltip("Defines the speed at which players will get resized, when using resize keys/controls. Value will be added/removed from size every frame.")]
+        [Tooltip("Defines the speed at which players will get resized, when using resize keys/controls. Value will be multiplied by size ratio every second.")]
         private float _playerScalingSpeedVR = 1.5f;
 
         #endregion
@@ -286,7 +286,7 @@ namespace Azelrack.AvatarScaler
             if (_usePersistenceForSize)
             {
                 PlayerData.SetFloat(PLAYER_SIZE_KEY, Networking.LocalPlayer.GetAvatarEyeHeightAsMeters());
-                TryPublishDebug($"Persisted height: {Networking.LocalPlayer.GetAvatarEyeHeightAsMeters()}");
+                _TryPublishDebug($"Persisted height: {Networking.LocalPlayer.GetAvatarEyeHeightAsMeters()}");
             }
         }
 
@@ -319,7 +319,7 @@ namespace Azelrack.AvatarScaler
             if (_usePersistenceForSize && PlayerData.TryGetFloat(player, PLAYER_SIZE_KEY, out float previousSize) && previousSize > 0)
             {
                 player.SetAvatarEyeHeightByMeters(previousSize);
-                TryPublishDebug($"Scaler restored player size: {previousSize}");
+                _TryPublishDebug($"Scaler restored player size: {previousSize}");
             }
             else // Force application of current size to ensure proper scaling on join.
                 player.SetAvatarEyeHeightByMeters(player.GetAvatarEyeHeightAsMeters());
@@ -327,6 +327,7 @@ namespace Azelrack.AvatarScaler
 
         public override void OnPlayerJoined(VRCPlayerApi player)
         {
+            base.OnPlayerJoined(player);
             // Height management methods only works for local player, each client manages its own size.
             if (!player.isLocal)
                 return;
@@ -349,7 +350,7 @@ namespace Azelrack.AvatarScaler
             {
                 ApplyAudioScaleChange(
                     otherPlayer,
-                    GetSizeRatio(otherPlayer.GetAvatarEyeHeightAsMeters()
+                    _GetSizeRatio(otherPlayer.GetAvatarEyeHeightAsMeters()
                 ));
             }
         }
@@ -415,7 +416,7 @@ namespace Azelrack.AvatarScaler
         /// <summary>
         /// Get player size ratio compared to <see cref="_referenceSize"/>.
         /// </summary>
-        public float GetSizeRatio(VRCPlayerApi player) => GetSizeRatio(player.GetAvatarEyeHeightAsMeters());
+        public float GetSizeRatio(VRCPlayerApi player) => _GetSizeRatio(player.GetAvatarEyeHeightAsMeters());
 
         /// <summary>
         /// Will create the scaling coeficient matching the <see cref="ScalingMode"/> in use.
@@ -444,7 +445,7 @@ namespace Azelrack.AvatarScaler
         /// </summary>
         private void ApplyScaling(VRCPlayerApi player, float currentSize)
         {
-            float ratio = GetSizeRatio(currentSize);
+            float ratio = _GetSizeRatio(currentSize);
             _scaleCoef = GetScaleCoef(ratio);
 
             if (_debugLogs)
@@ -526,7 +527,7 @@ namespace Azelrack.AvatarScaler
         {
             var currentSize = localPlayer.GetAvatarEyeHeightAsMeters();
             if (ratioIncrement)
-                increment *= GetSizeRatio(currentSize);
+                increment *= _GetSizeRatio(currentSize);
             var newHeight = currentSize + increment;
             if (_enforceLimits)
                 newHeight = Mathf.Clamp(newHeight, _minHeight, _maxHeight);

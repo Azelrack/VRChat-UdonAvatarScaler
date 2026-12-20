@@ -25,7 +25,7 @@ namespace Azelrack.AvatarScaler
 
             var localPlayer = Networking.LocalPlayer;
             var size = localPlayer.GetAvatarEyeHeightAsMeters();
-            var ratio = _avatarScalerScript.GetSizeRatio(size);
+            var ratio = _avatarScalerScript._GetSizeRatio(size);
             var factor = _avatarScalerScript.GetScaleCoef(ratio);
             var walk = localPlayer.GetWalkSpeed();
             var run = localPlayer.GetRunSpeed();

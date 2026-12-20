@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.7 - Minor update, to do if you update my common tools package
+### Change
+- Improved tooltips.
+- Updated naming conventions in CommonTools.
+- Replaced the limit management silly float epsilon precision with a decimal value.
+- Using ScalingMode enum in GetScaleCoef instead of the int values for clarity.
+
 ## 1.0.6 - Important persistence and growth fixes, new options, minor performance improvements
 ### New
 - Reference Size has a public property in case world creator wants to use it as a reference outside of script.

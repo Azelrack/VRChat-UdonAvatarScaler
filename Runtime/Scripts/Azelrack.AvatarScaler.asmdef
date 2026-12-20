@@ -5,11 +5,8 @@
         "UdonSharp.Runtime",
         "Unity.TextMeshPro",
         "VRC.Udon",
-        "VRC.SDK3",
+        "VRC.Udon.Editor",
         "VRC.SDKBase",
-        "UnityEngine.UI",
-        "UnityEditor.UI",
-        "VRC.SDKBase.Editor",
         "Azelrack.CommonTools"
     ],
     "includePlatforms": [],

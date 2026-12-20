@@ -1596,7 +1596,7 @@ MonoBehaviour:
     - Name: tooltip
       Entry: 1
       Data: Defines the speed at which players will get resized, when using resize
-        keys/controls. Value will be added/removed from size every frame.
+        keys/controls. Value will be multiplied by size ratio every second.
     - Name: 
       Entry: 8
       Data: 
@@ -1660,7 +1660,7 @@ MonoBehaviour:
     - Name: tooltip
       Entry: 1
       Data: Defines the speed at which players will get resized, when using resize
-        keys/controls. Value will be added/removed from size every frame.
+        keys/controls. Value will be multiplied by size ratio every second.
     - Name: 
       Entry: 8
       Data: 

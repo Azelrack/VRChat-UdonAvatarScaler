@@ -1,6 +1,6 @@
 {
   "name": "com.azelrack.vrchat-udon-avatar-scaler",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "displayName": "Udon Avatar Scaler",
   "description": "All in one solution to control avatar height and to scale with it speed, gravity, jump, voice and audio.",
   "unity": "2022.3",
@@ -15,7 +15,7 @@
     "com.vrchat.base": ">=3.9.0",
     "com.vrchat.worlds": ">=3.9.0",
     "com.vrchat.core.vpm-resolver": ">=0.1.29",
-    "com.azelrack.vrchat-udon-common-tools": "^0.2.1"
+    "com.azelrack.vrchat-udon-common-tools": "^0.2.2"
   },
  "keywords": [
     "Avatar",
