@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: AvatarScalerScript
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: 688932c2f831d404389efd5790a7966c,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: fffa7a17793ee904bb65c84f095b68b7,
     type: 2}
   udonAssembly: 
   assemblyError: 
@@ -525,13 +525,13 @@ MonoBehaviour:
       Data: 
     - Name: $k
       Entry: 1
-      Data: _baseStrafeSpeed
+      Data: _baseJumpImpulse
     - Name: $v
       Entry: 7
       Data: 26|UdonSharp.Compiler.FieldDefinition, UdonSharp.Editor
     - Name: <Name>k__BackingField
       Entry: 1
-      Data: _baseStrafeSpeed
+      Data: _baseJumpImpulse
     - Name: <UserType>k__BackingField
       Entry: 9
       Data: 8
@@ -588,13 +588,13 @@ MonoBehaviour:
       Data: 
     - Name: $k
       Entry: 1
-      Data: _baseJumpImpulse
+      Data: _baseWalkSpeed
     - Name: $v
       Entry: 7
       Data: 30|UdonSharp.Compiler.FieldDefinition, UdonSharp.Editor
     - Name: <Name>k__BackingField
       Entry: 1
-      Data: _baseJumpImpulse
+      Data: _baseWalkSpeed
     - Name: <UserType>k__BackingField
       Entry: 9
       Data: 8
@@ -642,13 +642,13 @@ MonoBehaviour:
       Data: 
     - Name: $k
       Entry: 1
-      Data: _baseWalkSpeed
+      Data: _baseRunSpeed
     - Name: $v
       Entry: 7
       Data: 33|UdonSharp.Compiler.FieldDefinition, UdonSharp.Editor
     - Name: <Name>k__BackingField
       Entry: 1
-      Data: _baseWalkSpeed
+      Data: _baseRunSpeed
     - Name: <UserType>k__BackingField
       Entry: 9
       Data: 8
@@ -696,13 +696,13 @@ MonoBehaviour:
       Data: 
     - Name: $k
       Entry: 1
-      Data: _baseRunSpeed
+      Data: _baseStrafeSpeed
     - Name: $v
       Entry: 7
       Data: 36|UdonSharp.Compiler.FieldDefinition, UdonSharp.Editor
     - Name: <Name>k__BackingField
       Entry: 1
-      Data: _baseRunSpeed
+      Data: _baseStrafeSpeed
     - Name: <UserType>k__BackingField
       Entry: 9
       Data: 8

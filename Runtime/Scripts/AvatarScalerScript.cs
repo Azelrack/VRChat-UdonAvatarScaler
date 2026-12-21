@@ -64,10 +64,10 @@ namespace Azelrack.AvatarScaler
         #region Default movement Speeds
 
         [Header("--- Default movement speeds ---")] // default is VRChat's defaults.
-        [SerializeField] private float _baseStrafeSpeed = 2f;
-        [SerializeField] private float _baseJumpImpulse = 2f;
-        [SerializeField] private float _baseWalkSpeed = 3f;
+        [SerializeField] private float _baseJumpImpulse = 3f;
+        [SerializeField] private float _baseWalkSpeed = 2f;
         [SerializeField] private float _baseRunSpeed = 4f;
+        [SerializeField] private float _baseStrafeSpeed = 2f;
         [SerializeField] private float _baseGravityStrength = 1f;
 
         #endregion

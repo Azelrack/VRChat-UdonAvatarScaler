@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: ScaleDebugScript
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: 92e609ae42f88964dba0f0efaa9e8be7,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: f4c609d70b2b3344e8ef94d7e9b96ed9,
     type: 2}
   udonAssembly: 
   assemblyError: 
